@@ -295,6 +295,13 @@ details[open] .instructions:after{transform:rotate(-135deg)}
  #air button{padding:0 8px}
  #air .air-toolbar button{min-width:62px;padding:0 7px}
 }
+@media(max-width:480px) and (orientation:portrait){
+ #gesture{top:51px;right:5px;min-height:38px}
+ #intro{top:calc(var(--top) + 52px)}
+ #intro small{height:34px}
+ #intro small span{display:none}
+ #intro h1{font-size:clamp(21px,6.1vw,28px);margin-top:5px}
+}
 @media(max-width:365px){
  #guide span,#gesture svg{display:none}
  #guide svg{display:block}
