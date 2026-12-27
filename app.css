@@ -333,6 +333,14 @@ details[open] .instructions:after{transform:rotate(-135deg)}
 
 body.gesturing.bench #port{inset:13% 8% 20%}
 body.gesturing.bench #bench-panel{display:none!important}
+body.gesturing.bench #bench-drop{display:none}
+#bench-drop{position:absolute;z-index:2;left:34%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,42vw);min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 14px;border:1.5px dashed #829aa8;border-radius:16px;background:#edf3f6e8;color:#354d5c;font-size:13px;font-weight:600;pointer-events:none;text-align:center}
+#bench-drop:before{content:'';flex:none;width:22px;height:24px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6'/%3E%3C/svg%3E") center/contain no-repeat}
+#bench-drop.dragging{border-color:#006fb0;background:#e1f3ff}
+#bench-drop.over{border-color:#006fb0;border-style:solid;background:#006fb0;color:white;box-shadow:0 0 0 5px #006fb02c}
+#bench-tip{position:absolute;z-index:4;pointer-events:none;background:#142b3c;color:white;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;box-shadow:0 3px 12px #11273530}
+#bench-spread{width:100%;height:34px;display:block;--pos:50%}
+#bench-panel label output{float:right;width:auto;color:var(--mute)}
 .air-lab-info{position:absolute;left:var(--gutter);top:35%;width:min(280px,23vw);font-size:14px;line-height:1.45;color:#d4e6f4;background:#0d2439ed;border:1px solid #abc8e350;border-radius:16px;padding:14px}
 #remove-detail{color:var(--accent);border:1px solid #aebfc8}
 #open-bench{background:var(--glass);box-shadow:0 1px 3px #2038480c}
@@ -350,13 +358,14 @@ body.gesturing.bench #bench-panel{display:none!important}
 #bench-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;color:var(--mute);font-size:13px}
 .bench-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
 #bench-panel .bench-limit{font-size:12px;color:var(--mute)}
-body.bench #port{inset:15% calc(min(360px,32vw) + var(--edge) + 3%) 10% 4%}
+body.bench #port{inset:15% calc(min(360px,32vw) + var(--edge) + 3%) 18% 4%}
 body.bench #dock,body.bench #intro,body.bench #transport,body.bench #hint,body.bench #notice{display:none!important}
 body.bench #tools{right:calc(min(360px,32vw) + var(--edge) + 8px)}
 @media(max-width:850px){
  #open-bench span{display:none}
  #bench-panel{width:36vw;right:8px}
- body.bench #port{inset:15% 39% 10% 3%}
+ body.bench #port{inset:15% 39% 18% 3%}
+ #bench-drop{left:31%}
  body.bench #tools{right:38%}
 }
 @media(max-width:620px),(max-aspect-ratio:4/5){
@@ -364,7 +373,8 @@ body.bench #tools{right:calc(min(360px,32vw) + var(--edge) + 8px)}
  body.gesturing.bench #port{inset:20% 3% 30%}
  .air-lab-info{top:22%;left:14px;width:calc(100% - 28px);font-size:12px;padding:9px;max-height:17%;overflow:auto}
  #bench-panel{top:auto;bottom:0;left:0;right:0;width:100%;height:43dvh;border-radius:18px 18px 0 0;padding:12px 18px max(12px,env(safe-area-inset-bottom))}
- body.bench #port{inset:13% 5% 45%}
+ body.bench #port{inset:13% 5% 54%}
+ #bench-drop{left:50%;bottom:calc(43dvh + 6px);width:90vw;min-height:38px;border-radius:10px;font-size:12px}
  body.bench #tools{top:30%;right:5px}
  main>header{gap:3px}
  #open-bench{padding:0 8px;min-width:36px}
